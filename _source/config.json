@@ -1,0 +1,7 @@
+{
+  "site_url": "https://ampatelfc-source.github.io/small-landlord-sheets",
+  "base_path": "/small-landlord-sheets",
+  "stripe_link_rental_tracker": "#stripe-link-pending",
+  "price_rental_tracker": "14",
+  "support_email": "support@example.com"
+}

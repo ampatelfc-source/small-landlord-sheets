@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ampatelfc-source.github.io/small-landlord-sheets/sitemap.xml

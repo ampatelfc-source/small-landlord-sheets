@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prorated Rent Calculator (Move-In or Move-Out) | Small Landlord Sheets</title>
+<meta name="description" content="Calculate prorated rent for a partial month using the actual days in the month, a 30-day month, or a 365-day year. Free, no sign-up.">
+<link rel="canonical" href="https://ampatelfc-source.github.io/small-landlord-sheets/tools/prorated-rent-calculator.html">
+<meta property="og:title" content="Prorated Rent Calculator (Move-In or Move-Out) | Small Landlord Sheets"><meta property="og:description" content="Calculate prorated rent for a partial month using the actual days in the month, a 30-day month, or a 365-day year. Free, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ampatelfc-source.github.io/small-landlord-sheets/tools/prorated-rent-calculator.html">
+<link rel="stylesheet" href="/small-landlord-sheets/assets/style.css">
+<link rel="icon" type="image/png" href="/small-landlord-sheets/assets/img/icon.png">
+
+</head><body>
+<header><div class="wrap"><a class="brand" href="/small-landlord-sheets/">Small Landlord Sheets</a>
+<nav><a href="/small-landlord-sheets/tools/">Free tools</a><a href="/small-landlord-sheets/guides/">Guides</a><a href="/small-landlord-sheets/products/rental-property-tracker.html">Tracker</a></nav></div></header>
+<main><div class="wrap">
+<h1>Prorated rent calculator</h1>
+<p class="lead">Work out rent for a partial month when a tenant moves in or out mid-month. Your lease decides which method applies, so the calculator shows all three.</p>
+<div class="calc" id="pr">
+<div class="row">
+<div><label for="rent">Monthly rent ($)</label><input id="rent" type="number" inputmode="decimal" min="0" step="0.01" value="1500"></div>
+<div><label for="mode">Tenant is</label><select id="mode"><option value="in">Moving in (pays from this date)</option><option value="out">Moving out (pays through this date)</option></select></div>
+</div>
+<label for="date">Date</label><input id="date" type="date">
+<div class="result" id="out" aria-live="polite"></div>
+</div>
+<h2>The three methods</h2>
+<div class="tablewrap"><table>
+<tr><th>Method</th><th>Daily rate</th><th>When it's used</th></tr>
+<tr><td>Actual days in month</td><td>Monthly rent / days in that month (28 to 31)</td><td>The most common method. Each month's daily rate is a little different.</td></tr>
+<tr><td>30-day month</td><td>Monthly rent / 30</td><td>Simple and the same every month. Some leases and property managers use it.</td></tr>
+<tr><td>365-day year</td><td>Monthly rent x 12 / 365</td><td>Same daily rate all year. Common in some states and commercial leases.</td></tr>
+</table></div>
+<h2>Counting the days</h2>
+<p>Move-in: the tenant pays for the move-in day and every day after it through the end of the month. Move-out: the tenant pays from the 1st through the move-out day. With the 30-day method, days are capped at 30, so a tenant moving in on the 31st pays one day.</p>
+<p class="note">Check your lease and local rules. Some leases say to round to the nearest dollar or require a full month for the first month.</p>
+<div class="cta"><h2>Keep the whole year in one spreadsheet</h2>
+<p>The Rental Property Tracker logs rent and expenses for 1 to 10 properties and totals every Schedule E line for you. Excel and Google Sheets, no subscription.</p>
+<a class="btn" href="/small-landlord-sheets/products/rental-property-tracker.html">See the tracker ($14)</a></div>
+<script>
+(function(){
+ var d=document.getElementById('date'),r=document.getElementById('rent'),m=document.getElementById('mode'),o=document.getElementById('out');
+ var t=new Date();d.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-15';
+ function f(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function calc(){
+  var rent=parseFloat(r.value),v=d.value;
+  if(!(rent>=0)||!v){o.innerHTML='<span class="err">Enter the monthly rent and a date.</span>';return}
+  var p=v.split('-'),y=+p[0],mo=+p[1],day=+p[2],dim=new Date(y,mo,0).getDate();
+  var days=m.value==='in'?dim-day+1:day;
+  var d30=m.value==='in'?Math.max(1,30-Math.min(day,30)+1):Math.min(day,30);
+  var a=rent/dim*days,b=rent/30*d30,c=rent*12/365*days;
+  o.innerHTML='<div>Days charged: '+days+' of '+dim+'</div>'+
+   '<div>Actual days in month: <strong>'+f(a)+'</strong></div>'+
+   '<div>30-day month ('+d30+' days): <strong>'+f(b)+'</strong></div>'+
+   '<div>365-day year: <strong>'+f(c)+'</strong></div>';
+ }
+ [d,r,m].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});calc();
+ window.__prorate=calc;
+})();
+</script>
+</div></main>
+<footer><div class="wrap">
+<p><a href="/small-landlord-sheets/privacy.html">Privacy</a><a href="/small-landlord-sheets/terms.html">Terms and refunds</a><a href="/small-landlord-sheets/contact.html">Contact</a></p>
+<p>Small Landlord Sheets makes record-keeping tools for small landlords. Nothing on this site is tax, legal or accounting advice.</p>
+</div></footer>
+</body></html>

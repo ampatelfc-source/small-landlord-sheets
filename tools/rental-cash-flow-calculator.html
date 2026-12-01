@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rental Property Cash Flow Calculator (Cap Rate and Cash-on-Cash) | Small Landlord Sheets</title>
+<meta name="description" content="Estimate monthly cash flow, net operating income, cap rate and cash-on-cash return for a rental property. Free, runs in your browser.">
+<link rel="canonical" href="https://ampatelfc-source.github.io/small-landlord-sheets/tools/rental-cash-flow-calculator.html">
+<meta property="og:title" content="Rental Property Cash Flow Calculator (Cap Rate and Cash-on-Cash) | Small Landlord Sheets"><meta property="og:description" content="Estimate monthly cash flow, net operating income, cap rate and cash-on-cash return for a rental property. Free, runs in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ampatelfc-source.github.io/small-landlord-sheets/tools/rental-cash-flow-calculator.html">
+<link rel="stylesheet" href="/small-landlord-sheets/assets/style.css">
+<link rel="icon" type="image/png" href="/small-landlord-sheets/assets/img/icon.png">
+
+</head><body>
+<header><div class="wrap"><a class="brand" href="/small-landlord-sheets/">Small Landlord Sheets</a>
+<nav><a href="/small-landlord-sheets/tools/">Free tools</a><a href="/small-landlord-sheets/guides/">Guides</a><a href="/small-landlord-sheets/products/rental-property-tracker.html">Tracker</a></nav></div></header>
+<main><div class="wrap">
+<h1>Rental property cash flow calculator</h1>
+<p class="lead">Estimate what a rental actually leaves you each month after vacancy, repairs, management and the mortgage.</p>
+<div class="calc" id="cf">
+<div class="row">
+<div><label for="price">Purchase price ($)</label><input id="price" type="number" inputmode="decimal" value="250000"></div>
+<div><label for="down">Down payment and closing costs ($)</label><input id="down" type="number" inputmode="decimal" value="62500"></div>
+<div><label for="loan">Loan amount ($)</label><input id="loan" type="number" inputmode="decimal" value="200000"></div>
+<div><label for="rate">Interest rate (% per year)</label><input id="rate" type="number" inputmode="decimal" step="0.01" value="7"></div>
+<div><label for="term">Loan term (years)</label><input id="term" type="number" inputmode="numeric" value="30"></div>
+<div><label for="rentm">Monthly rent ($)</label><input id="rentm" type="number" inputmode="decimal" value="2100"></div>
+<div><label for="vac">Vacancy (% of rent)</label><input id="vac" type="number" inputmode="decimal" value="5"></div>
+<div><label for="maint">Repairs and maintenance (% of rent)</label><input id="maint" type="number" inputmode="decimal" value="8"></div>
+<div><label for="mgmt">Property management (% of rent)</label><input id="mgmt" type="number" inputmode="decimal" value="0"></div>
+<div><label for="tax">Property tax ($ per year)</label><input id="tax" type="number" inputmode="decimal" value="3600"></div>
+<div><label for="ins">Insurance ($ per year)</label><input id="ins" type="number" inputmode="decimal" value="1500"></div>
+<div><label for="other">HOA, utilities, other ($ per month)</label><input id="other" type="number" inputmode="decimal" value="0"></div>
+</div>
+<div class="result" id="cfout" aria-live="polite"></div>
+</div>
+<h2>How it's calculated</h2>
+<ul>
+<li><b>Net operating income (NOI)</b> = rent minus vacancy, repairs, management, property tax, insurance and other costs. It leaves out the mortgage.</li>
+<li><b>Cap rate</b> = yearly NOI / purchase price.</li>
+<li><b>Cash flow</b> = NOI minus the mortgage payment (principal and interest).</li>
+<li><b>Cash-on-cash return</b> = yearly cash flow / cash you put in (down payment and closing costs).</li>
+</ul>
+<p class="note">An estimate for comparing properties, not investment advice. Big repairs (roof, HVAC) are lumpy; the maintenance percentage spreads them out.</p>
+<div class="cta"><h2>Keep the whole year in one spreadsheet</h2>
+<p>The Rental Property Tracker logs rent and expenses for 1 to 10 properties and totals every Schedule E line for you. Excel and Google Sheets, no subscription.</p>
+<a class="btn" href="/small-landlord-sheets/products/rental-property-tracker.html">See the tracker ($14)</a></div>
+<script>
+(function(){
+ var ids=['price','down','loan','rate','term','rentm','vac','maint','mgmt','tax','ins','other'],o=document.getElementById('cfout');
+ function g(i){var v=parseFloat(document.getElementById(i).value);return isFinite(v)?v:0}
+ function f(x){return (x<0?'-$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}
+ function pct(x){return isFinite(x)?(x*100).toFixed(2)+'%':'n/a'}
+ function calc(){
+  var L=g('loan'),r=g('rate')/1200,n=g('term')*12,R=g('rentm');
+  var pmt=L<=0||n<=0?0:(r===0?L/n:L*r/(1-Math.pow(1+r,-n)));
+  var opex=R*(g('vac')+g('maint')+g('mgmt'))/100+g('tax')/12+g('ins')/12+g('other');
+  var noi=R-opex,cf=noi-pmt,price=g('price'),down=g('down');
+  o.innerHTML='<div>Mortgage payment: <strong>'+f(pmt)+'</strong> /month</div>'+
+   '<div>Operating costs: '+f(opex)+' /month</div>'+
+   '<div>Net operating income: '+f(noi)+' /month ('+f(noi*12)+' /year)</div>'+
+   '<div>Cash flow: <strong>'+f(cf)+'</strong> /month ('+f(cf*12)+' /year)</div>'+
+   '<div>Cap rate: <strong>'+(price>0?pct(noi*12/price):'n/a')+'</strong></div>'+
+   '<div>Cash-on-cash return: <strong>'+(down>0?pct(cf*12/down):'n/a')+'</strong></div>';
+  window.__cf={pmt:pmt,noi:noi,cf:cf};
+ }
+ ids.forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+})();
+</script>
+</div></main>
+<footer><div class="wrap">
+<p><a href="/small-landlord-sheets/privacy.html">Privacy</a><a href="/small-landlord-sheets/terms.html">Terms and refunds</a><a href="/small-landlord-sheets/contact.html">Contact</a></p>
+<p>Small Landlord Sheets makes record-keeping tools for small landlords. Nothing on this site is tax, legal or accounting advice.</p>
+</div></footer>
+</body></html>
