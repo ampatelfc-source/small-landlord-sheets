@@ -1,5 +1,5 @@
 """Builds the Small Landlord Sheets static site into ../site.
-Edit config.json (site URL, Stripe link) then run: python3 build_site.py"""
+Edit config.json (site URL, buy link - currently Payhip) then run: python3 build_site.py"""
 import json, os, shutil, html, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "site")
@@ -82,7 +82,7 @@ f"""<h1>Rental Property Tracker</h1>
 <img src="{u('assets/img/01-hero.png')}" alt="Rental Property Tracker dashboard and Schedule E summary" width="1200">
 <p class="price">${PRICE}</p>
 <p><a class="btn" href="{BUY}" id="buy">Buy and download</a></p>
-<p class="note">Secure checkout by Stripe. Your download link appears on the page right after payment, and the receipt is emailed to you.</p>
+<p class="note">Secure checkout through Payhip (card or PayPal). Your download link is emailed to you right after payment, and you can download again any time.</p>
 <h2>What it does</h2>
 <ul class="check">
 <li>Log every payment in or out on one sheet. Pick the property and category from dropdowns.</li>
@@ -269,7 +269,7 @@ email = CFG["support_email"]
 urls.append(page("privacy.html", "Privacy | Small Landlord Sheets", "Privacy policy for Small Landlord Sheets.",
 f"""<h1>Privacy</h1><p>Last updated {TODAY}.</p>
 <p>The calculators run entirely in your browser; nothing you type is sent to us. This site uses no tracking cookies or analytics.</p>
-<p>When you buy, payment is handled by Stripe. We receive your name, email and the purchase details so we can send updates and help you. We never see your card number. See <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</p>
+<p>When you buy, checkout and file delivery are handled by Payhip, with payments processed by Stripe or PayPal. We receive your name, email and the purchase details so we can deliver your files and help you. We never see your card number. See <a href="https://payhip.com/privacy">Payhip's privacy policy</a>.</p>
 <p>We don't sell or share your information. To have your details deleted, email {html.escape(email)}.</p>
 <p>This site is hosted on GitHub Pages, which may log visitor IP addresses for security. See GitHub's privacy statement.</p>"""))
 urls.append(page("terms.html", "Terms and Refunds | Small Landlord Sheets", "Terms of sale and refund policy for Small Landlord Sheets digital products.",
