@@ -17,6 +17,7 @@ def page(path, title, desc, body, extra_head=""):
     doc = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="01545ae7a691f923a76f1bbcfb069c23"/>
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
